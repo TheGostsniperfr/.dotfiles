@@ -47,5 +47,5 @@ gives you structural context (callers, dependents, test coverage) that file sear
 ## Secrets (sops)
 
 - `secrets/secrets.yaml` is read by sops-nix with classical age recipients (see `.sops.yaml`).
-- `secrets/arffornia-tfvars.json` is a sops binary file for a post-quantum age recipient only (ML-KEM-768 + X25519), with its identity in `~/.config/sops/age/keys.txt`. Never add a classical recipient to it. It is decrypted on demand with `sops decrypt --input-type json --output-type binary`, not through sops-nix.
+- `secrets/arffornia-tfvars.json` and `secrets/homelab-tfvars.json` are sops binary files for a post-quantum age recipient only (ML-KEM-768 + X25519), with its identity in `~/.config/sops/age/keys.txt`. Never add a classical recipient to it. It is decrypted on demand with `sops decrypt --input-type json --output-type binary`, not through sops-nix.
 - Never print decrypted values.
