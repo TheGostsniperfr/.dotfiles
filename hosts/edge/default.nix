@@ -5,7 +5,10 @@
 # Template: nix build .#nixosConfigurations.edge.config.system.build.tarball
 # Update: nixos-rebuild switch --flake .#edge --target-host root@192.168.1.4
 {
-  imports = [ "${modulesPath}/virtualisation/proxmox-lxc.nix" ];
+  imports = [
+    "${modulesPath}/virtualisation/proxmox-lxc.nix"
+    ./crowdsec.nix
+  ];
 
   # Proxmox writes the systemd-networkd config from the container's net0 (address in Terraform).
   proxmoxLXC.manageNetwork = false;
