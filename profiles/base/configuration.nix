@@ -137,6 +137,8 @@ in
     "electron-38.8.4"
     "electron-41.10.7"
     "gradle-7.6.6"
+    # CVE-2026-111497, no fixed release yet: https://github.com/NixOS/nixpkgs/issues/590447
+    "rider-2026.2.4"
   ];
 
   programs.antigravity = {
