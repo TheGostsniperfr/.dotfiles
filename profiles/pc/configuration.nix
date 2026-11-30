@@ -15,6 +15,7 @@ in
       ../../system/app/video/davinci-resolve.nix
       ../../system/app/network/cisco-packet-tracer.nix
       ../../system/app/ai/notion-mcp.nix
+      ../../system/app/secrets/arffornia-tf-backend.nix
 
       # GPU
       ../../system/hardware/nvidia/nvidia-igpu.nix

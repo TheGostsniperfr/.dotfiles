@@ -29,6 +29,7 @@ in
       # AI / MCP
       ../../system/app/ai/notion-mcp.nix
       ../../system/app/secrets/arffornia-tf-backend.nix
+      ../../system/app/secrets/arffornia-vault-token.nix
 
       # Development tools
     ];

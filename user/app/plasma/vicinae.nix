@@ -52,9 +52,7 @@ in
   programs.plasma = {
     hotkeys.commands.vicinae = {
       name = "Vicinae";
-      # Global: apps no longer receive Ctrl+K (bash kill-line, VS Code
-      # chords, browser and Discord quick switchers).
-      key = "Ctrl+K";
+      key = "Meta+K";
       command = "vicinae toggle";
     };
     # One launcher only: KRunner stays installed but loses its shortcuts.

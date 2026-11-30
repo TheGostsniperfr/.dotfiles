@@ -29,21 +29,4 @@
 
     stdenv.cc.cc.lib
   ];
-
-environment.sessionVariables = {
-    LD_LIBRARY_PATH = [  
-      (pkgs.lib.makeLibraryPath[
-        pkgs.libGL
-        pkgs.libGLU
-        pkgs.libX11
-        pkgs.libXext
-        pkgs.libXrender
-        pkgs.libXinerama
-        pkgs.libXcursor
-        pkgs.libXi
-        pkgs.glib      
-        pkgs.stdenv.cc.cc.lib
-      ])
-    ];  
-  };
 }

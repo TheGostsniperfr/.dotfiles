@@ -157,9 +157,6 @@ in
     # Evaluated once at login via hm-session-vars.sh, unlike bashrc's initExtra
     # (interactive-only), so non-interactive shells (e.g. Claude Code) inherit it too.
     GITLAB_TOKEN = "$(cat /run/secrets/gitlab_com_token 2>/dev/null)";
-
-    GTK_IM_MODULE="fcitx";
-    QT_IM_MODULE="fcitx";
     XMODIFIERS="@im=fcitx";
     SDL_IM_MODULE="fcitx";
     GLFW_IM_MODULE="ibus";

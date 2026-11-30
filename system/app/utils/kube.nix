@@ -17,6 +17,7 @@
     pkgs.ktop
     pkgs.talosctl
     pkgs.awscli
+    pkgs.azure-cli
     pkgs.terragrunt
     pkgs.boundary
   ];
