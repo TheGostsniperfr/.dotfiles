@@ -58,6 +58,7 @@ in
       # Other
       ../../system/app/obs/obs.nix
       ../../system/app/tailscale/tailscale.nix
+      ../../system/app/secrets/1password.nix
     ];
 
   # Bootloader.
