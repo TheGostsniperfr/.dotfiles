@@ -160,5 +160,6 @@ in
     XMODIFIERS="@im=fcitx";
     SDL_IM_MODULE="fcitx";
     GLFW_IM_MODULE="ibus";
+    HF_HUB_CACHE = "/media/raid5_proxmox/ai-models/huggingface/hub";
   };
 }

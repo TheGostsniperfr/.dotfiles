@@ -17,6 +17,8 @@
       "gid=users"
       "file_mode=0770"
       "dir_mode=0770"
+      # The share refuses native symlinks; the Hugging Face cache needs them.
+      "mfsymlinks"
 
       "x-systemd.automount"
       "noauto"
