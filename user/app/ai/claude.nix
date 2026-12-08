@@ -126,8 +126,12 @@ let
   # The CLI does not install plugins that are only declared in settings.json (that
   # happens at interactive session start), so activation installs them explicitly.
   # To add one: append { marketplace; repo; plugin; } and rebuild.
+  # enable = false installs the plugin without enabling it globally: a project's
+  # .claude/settings.json enables it (agent-kit's hooks run `make check` at Stop,
+  # which must not fire in unrelated repos).
   claudePlugins = [
-    { marketplace = "noodle"; repo = "TheGostsniperfr/Noodle"; plugin = "noodle"; }
+    { marketplace = "noodle"; repo = "TheGostsniperfr/Noodle"; plugin = "noodle"; enable = true; }
+    { marketplace = "agent-kit"; repo = "Arffornia/agent-kit"; plugin = "arffornia"; enable = false; }
   ];
 
   # Written to the Nix store so activation can read it without quoting issues.
@@ -283,10 +287,11 @@ in
       if [ -f "$SETTINGS" ]; then
         tmpfile=$(mktemp)
         ${pkgs.jq}/bin/jq '.extraKnownMarketplaces["${p.marketplace}"] = {"source":{"source":"github","repo":"${p.repo}"},"autoUpdate":true}
-          | .enabledPlugins["${p.plugin}@${p.marketplace}"] = true' "$SETTINGS" > "$tmpfile" \
+          ${lib.optionalString p.enable ''| .enabledPlugins["${p.plugin}@${p.marketplace}"] = true''}' "$SETTINGS" > "$tmpfile" \
           && $DRY_RUN_CMD mv "$tmpfile" "$SETTINGS" \
           || rm -f "$tmpfile"
       fi
     '') claudePlugins}
   '';
+
 }
