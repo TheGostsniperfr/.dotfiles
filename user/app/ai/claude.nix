@@ -129,12 +129,6 @@ let
   # enable = false installs the plugin without enabling it globally: a project's
   # .claude/settings.json enables it (agent-kit's hooks run `make check` at Stop,
   # which must not fire in unrelated repos).
-  arfforniaAutomations = [
-    { name = "weekly-brief"; onCalendar = "Fri *-*-* 18:40:00"; }
-    { name = "review-feedback"; onCalendar = "*-*-01 05:05:00"; }
-    { name = "harness-feedback"; onCalendar = "*-*-04 05:35:00"; }
-  ];
-
   claudePlugins = [
     { marketplace = "noodle"; repo = "TheGostsniperfr/Noodle"; plugin = "noodle"; enable = true; }
     { marketplace = "agent-kit"; repo = "Arffornia/agent-kit"; plugin = "arffornia"; enable = false; }
@@ -300,21 +294,4 @@ in
     '') claudePlugins}
   '';
 
-  # agent-kit automations (Arffornia/agent-kit automations/README.md): headless `claude -p` runs that
-  # skip before spending tokens when nothing changed. Only the three agents Brian picked; add others
-  # after two good runs each. Persistent: a run missed while the PC was off happens at next boot.
-  systemd.user.services = lib.listToAttrs (map (a: lib.nameValuePair "arffornia-${a.name}" {
-    Unit.Description = "Arffornia automation ${a.name} (agent-kit)";
-    Service = {
-      Type = "oneshot";
-      Nice = 10;
-      Environment = "PATH=${lib.makeBinPath [ claudeCodeWrapper pkgs.gh pkgs.git pkgs.jq pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.curl pkgs.bash pkgs.gawk pkgs.python3 ]}";
-      ExecStart = "${pkgs.bash}/bin/bash %h/.claude/plugins/marketplaces/agent-kit/automations/run-local.sh ${a.name} %h/.claude/plugins/marketplaces/agent-kit";
-    };
-  }) arfforniaAutomations);
-  systemd.user.timers = lib.listToAttrs (map (a: lib.nameValuePair "arffornia-${a.name}" {
-    Unit.Description = "Schedule Arffornia automation ${a.name}";
-    Timer = { OnCalendar = a.onCalendar; Persistent = true; RandomizedDelaySec = "10m"; };
-    Install.WantedBy = [ "timers.target" ];
-  }) arfforniaAutomations);
 }
