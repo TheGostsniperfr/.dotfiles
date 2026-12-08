@@ -308,7 +308,7 @@ in
     Service = {
       Type = "oneshot";
       Nice = 10;
-      Environment = "PATH=${lib.makeBinPath [ claudeCodeWrapper pkgs.gh pkgs.git pkgs.jq pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.curl pkgs.bash ]}";
+      Environment = "PATH=${lib.makeBinPath [ claudeCodeWrapper pkgs.gh pkgs.git pkgs.jq pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.curl pkgs.bash pkgs.gawk pkgs.python3 ]}";
       ExecStart = "${pkgs.bash}/bin/bash %h/.claude/plugins/marketplaces/agent-kit/automations/run-local.sh ${a.name} %h/.claude/plugins/marketplaces/agent-kit";
     };
   }) arfforniaAutomations);
