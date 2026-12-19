@@ -216,6 +216,12 @@ in
         IdentityFile = "~/.ssh/id_ed25519";
       };
 
+      "pae-node-4" = {
+        Hostname = "10.0.0.4";
+        User = "pae-node-4";
+        IdentityFile = "~/.ssh/id_ed25519_ansible";
+      };
+
       "jumpserver" = {
         Hostname = "192.168.1.125";
         User = "jumpserver";
