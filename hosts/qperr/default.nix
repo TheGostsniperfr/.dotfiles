@@ -21,6 +21,13 @@ in
   };
   time.hardwareClockInLocalTime = true;
 
+  # Accepts edge's 4via6 route to the home LAN, see hosts/edge.
+  services.tailscale = {
+    useRoutingFeatures = "client";
+    extraSetFlags = [ "--accept-routes" ];
+  };
+  fileSystems."/media/raid5_proxmox".device = lib.mkForce "//192-168-1-49-via-7/raid5_proxmox";
+
   swapDevices = [{
     device = "/var/lib/swapfile";
     size = 16 * 1024;

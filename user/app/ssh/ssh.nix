@@ -24,10 +24,15 @@ in
         IdentityFile = "~/.ssh/id_ed25519";
       };
 
+      "edge" = {
+        Hostname = "100.108.17.109";
+        User = "root";
+        IdentityFile = "~/.ssh/id_ed25519";
+      };
+
       "workstation" = {
-        Hostname = "thegostserveur.ddns.net";
+        Hostname = "192-168-1-86-via-7";
         User = "brian";
-        Port = 2244;
         IdentityFile = "~/.ssh/id_ed25519";
         ControlMaster = "auto";
         ControlPath = "~/.ssh/cm-%r@%h:%p";
@@ -36,7 +41,7 @@ in
       };
 
       "proxmox-homelab" = {
-        Hostname = "192.168.1.49";
+        Hostname = "192-168-1-49-via-7";
         User = "root";
       };
 
@@ -187,7 +192,7 @@ in
 
       # ── PAE NUCs Cluster ───────────────────────────────────────────────────
       "pae-node-1" = {
-        Hostname = "10.0.0.1";
+        Hostname = "pae-node-1.tail074779.ts.net";
         User = "pae-node-1";
         IdentityFile = "~/.ssh/id_ed25519_ansible";
         LocalForward = [
@@ -205,15 +210,21 @@ in
       };
 
       "pae-node-2" = {
-        Hostname = "10.0.0.2";
+        Hostname = "pae-node-2.tail074779.ts.net";
         User = "pae-node-2";
         IdentityFile = "~/.ssh/id_ed25519";
       };
 
       "pae-node-3" = {
-        Hostname = "10.0.0.3";
+        Hostname = "pae-node-3.tail074779.ts.net";
         User = "pae-node-3";
         IdentityFile = "~/.ssh/id_ed25519";
+      };
+
+      "pae-node-4" = {
+        Hostname = "pae-node-4.tail074779.ts.net";
+        User = "pae-node-4";
+        IdentityFile = "~/.ssh/id_ed25519_ansible";
       };
 
       "jumpserver" = {

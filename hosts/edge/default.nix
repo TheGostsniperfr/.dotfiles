@@ -3,7 +3,7 @@
 # Always-on entry point of the home LAN, an unprivileged LXC on Proxmox created by
 # arffornia/infra terraform/homelab. Tailscale subnet router for 192.168.1.0/24.
 # Template: nix build .#nixosConfigurations.edge.config.system.build.tarball
-# Update: nixos-rebuild switch --flake .#edge --target-host root@192.168.1.4
+# Update: nixos-rebuild switch --flake .#edge --target-host edge
 {
   imports = [
     "${modulesPath}/virtualisation/proxmox-lxc.nix"
@@ -21,7 +21,9 @@
   services.tailscale = {
     enable = true;
     interfaceName = "userspace-networking";
-    extraSetFlags = [ "--advertise-routes=192.168.1.0/24" ];
+    # 4via6 site 7 (`tailscale debug via 7 192.168.1.0/24`): most foreign LANs are also
+    # 192.168.1.0/24, so a plain IPv4 route would hijack them. Reach hosts as 192-168-1-X-via-7.
+    extraSetFlags = [ "--advertise-routes=fd7a:115c:a1e0:b1a:0:7:c0a8:100/120" ];
   };
 
   services.openssh = {

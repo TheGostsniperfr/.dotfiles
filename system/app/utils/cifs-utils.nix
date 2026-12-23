@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, userSettings, ... }:
 
 {
   environment.systemPackages = [
@@ -13,7 +13,7 @@
     options = [ 
       "credentials=${config.sops.secrets.nas_credentials.path}"
       "rw"
-      "uid=brian"
+      "uid=${userSettings.username}"
       "gid=users"
       "file_mode=0770"
       "dir_mode=0770"
