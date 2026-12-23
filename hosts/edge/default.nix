@@ -23,7 +23,9 @@
     interfaceName = "userspace-networking";
     # 4via6 site 7 (`tailscale debug via 7 192.168.1.0/24`): most foreign LANs are also
     # 192.168.1.0/24, so a plain IPv4 route would hijack them. Reach hosts as 192-168-1-X-via-7.
-    extraSetFlags = [ "--advertise-routes=fd7a:115c:a1e0:b1a:0:7:c0a8:100/120" ];
+    # The cluster gateway also needs its plain address: LAN-only services resolve to it in
+    # public DNS (arffornia/infra terraform/dns.tf), and a /32 wins over any foreign /24.
+    extraSetFlags = [ "--advertise-routes=fd7a:115c:a1e0:b1a:0:7:c0a8:100/120,192.168.1.241/32" ];
   };
 
   services.openssh = {
